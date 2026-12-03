@@ -1,0 +1,6 @@
+flask
+polars
+pandas
+dask[dataframe]
+scikit-learn
+datasets
