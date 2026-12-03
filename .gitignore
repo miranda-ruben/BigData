@@ -6,8 +6,11 @@ venv/
 .DS_Store
 .idea/
 .vscode/
-data/raw/
-data/processed/
-models/
+data/raw/*
+data/processed/*
+models/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!models/.gitkeep
 *.parquet
 *.csv
