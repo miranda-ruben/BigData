@@ -6,7 +6,7 @@ URL = "http://localhost:11434/api/generate"
 
 def classify(message):
     # cut long messages so the model is faster
-    message = message[:1500]
+    message = message[:1000]
 
     question = (
         "Is this message phishing or a scam? "
@@ -14,9 +14,18 @@ def classify(message):
         "Message: " + message
     )
 
-    data = {"model": "phi3:mini", "prompt": question, "stream": False}
-    response = requests.post(URL, json=data, timeout=300)
-    answer = response.json()["response"].lower()
+    data = {
+        "model": "phi3:mini",
+        "prompt": question,
+        "stream": False,
+        "options": {"temperature": 0, "num_predict": 10},  # max 10 words of answer
+    }
+
+    try:
+        response = requests.post(URL, json=data, timeout=120)
+        answer = response.json()["response"].lower()
+    except Exception:
+        return "error"
 
     if "phishing" in answer:
         return "phishing"

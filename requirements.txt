@@ -4,5 +4,5 @@ pandas
 dask[dataframe]
 scikit-learn
 datasets
-huggingface
+huggingface_hub
 requests
