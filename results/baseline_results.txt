@@ -1,0 +1,7 @@
+BASELINE: TF-IDF + Logistic Regression
+Accuracy:  0.9628
+Precision: 0.9661
+Recall:    0.9362
+F1 score:  0.9509
+Training time (s):   0.63
+Prediction time (s): 0.00 for 4028 messages
