@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; padding: 20px; color: #222; }
+header { text-align: center; margin-bottom: 30px; }
+form { display: flex; flex-direction: column; gap: 10px; }
+textarea { padding: 10px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; }
+button { padding: 10px; font-size: 1rem; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+#answer { white-space: pre-wrap; background: #f3f4f6; padding: 12px; border-radius: 6px; min-height: 40px; }
+footer { text-align: center; margin-top: 40px; color: #777; font-size: 0.85rem; }
