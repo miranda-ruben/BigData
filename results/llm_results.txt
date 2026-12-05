@@ -1,0 +1,15 @@
+Messages tested: 50   LLM errors: 0
+
+LLM:
+  Accuracy 0.640
+  Precision 0.576
+  Recall 0.826
+  F1 0.679
+  Time 488.6 seconds
+
+BASELINE:
+  Accuracy 0.960
+  Precision 1.000
+  Recall 0.913
+  F1 0.955
+  Time 0.1 seconds
