@@ -2,6 +2,7 @@ import requests
 
 # Ollama runs on our computer at this address
 URL = "http://localhost:11434/api/generate"
+MODEL = "phi3:mini"
 
 
 def classify(message):
@@ -23,7 +24,7 @@ def classify(message):
     )
 
     data = {
-        "model": "phi3:mini",
+        "model": MODEL,
         "prompt": question,
         "stream": False,
         "options": {"temperature": 0, "num_predict": 10},  # max 10 words of answer
