@@ -5,7 +5,7 @@ LLM:
   Precision 0.576
   Recall 0.826
   F1 0.679
-  Time 488.6 seconds
+  Time 507.1 seconds
 
 BASELINE:
   Accuracy 0.960
