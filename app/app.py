@@ -1,4 +1,10 @@
+import os
+import sys
 from flask import Flask, request, jsonify, render_template
+
+# so Python can find our classifier in the src folder
+sys.path.append(os.path.join(os.path.dirname(__file__), "..", "src"))
+from llm_classifier import classify
 
 app = Flask(__name__)
 
@@ -16,8 +22,18 @@ def analyze():
     if not message:
         return jsonify({"answer": "Please enter a message."}), 400
 
-    # TODO: replace with real model prediction
-    return jsonify({"answer": "Message received successfully:\n" + message})
+    # ask the LLM
+    result = classify(message)
+
+    if result == "phishing":
+        answer = "WARNING: this message looks like PHISHING. Do not click any links or share personal information."
+    elif result == "safe":
+        answer = "This message looks SAFE."
+    else:
+        answer = "Could not reach the AI model. Make sure Ollama is running."
+
+    answer += "\n\n(This is an AI estimate, not a guarantee.)"
+    return jsonify({"answer": answer})
 
 
 if __name__ == "__main__":
